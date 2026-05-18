@@ -1,0 +1,46 @@
+import { _decorator, Button, Component, EventHandler, Node } from 'cc';
+import { PanelComponent, PanelHideOption, PanelShowOption } from '../../framework/lib/router/PanelComponent';
+import { qc } from '../../framework/qc';
+import { PanelConfigs } from '../../configs/PanelConfigs';
+const { ccclass, property } = _decorator;
+
+@ccclass('MainPanel')
+export class MainPanel extends PanelComponent {
+    @property(Node)
+    btnParents: Node = null;
+
+    private _btnsInited: boolean = false;
+
+    show(option: PanelShowOption): void {
+        option.onShowed();
+
+        if (!this._btnsInited) {
+            this._initBtns();
+
+            this._btnsInited = true;
+        }
+    }
+    hide(option: PanelHideOption): void {
+        option.onHided();
+    }
+
+    private _initBtns() {
+        if (this.btnParents) {
+            for (let i = 0; i < this.btnParents.children.length; i++) {
+                const btnNode = this.btnParents.children[i];
+                let btn = btnNode.getComponent(Button);
+                if (btn) {
+                    let handler = new EventHandler();
+                    handler.target = this.node;
+                    handler.component = 'MainPanel';
+                    handler.handler = `on${btnNode.name}`;
+                    btn.clickEvents.push(handler);
+                }
+            }
+        }
+    }
+
+    onSpriteAblation() {
+        qc.panelRouter.showPanel({ panel: PanelConfigs.SpriteAblation });
+    }
+}

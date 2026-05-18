@@ -1,0 +1,8 @@
+/**
+ * Bundle 配置
+ *
+ */
+export const BundleConfigs = {
+    MainPanel: "MainPanel",
+    SpriteAblation: "SpriteAblation",
+};
