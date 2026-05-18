@@ -47,4 +47,8 @@ export class MainPanel extends PanelComponent {
     onButtonAmbilight() {
         qc.panelRouter.showPanel({ panel: PanelConfigs.ButtonAmbilight });
     }
+
+    onCircleAvatar() {
+        qc.panelRouter.showPanel({ panel: PanelConfigs.CircleAvatar });
+    }
 }

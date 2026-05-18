@@ -48,4 +48,9 @@ export const PanelConfigs = {
         layerZIndex: PanelLayerEnum.PopLayer,
         index: 0,
     },
+    CircleAvatar: <PanelConfig>{
+        prefabPath: `${BundleConfigs.CircleAvatar}/prefabs/CircleAvatar`,
+        layerZIndex: PanelLayerEnum.PopLayer,
+        index: 0,
+    },
 };

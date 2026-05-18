@@ -6,4 +6,5 @@ export const BundleConfigs = {
     MainPanel: "MainPanel",
     SpriteAblation: "SpriteAblation",
     ButtonAmbilight: "ButtonAmbilight",
+    CircleAvatar: "CircleAvatar",
 };
