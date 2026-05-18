@@ -4,6 +4,7 @@ import { PanelConfig } from "./PanelConfig";
 import { PanelStateEnum } from "./PanelStateEnum";
 import { PanelLayerEnum } from "../../../configs/PanelConfigs";
 import { qc } from "../../qc";
+import { ButtonClose } from "../../../common/ButtonClose";
 
 export default class PanelRouter {
     private static Tag = "PanelRouter";
@@ -200,6 +201,11 @@ export default class PanelRouter {
             onShowed: () => {
                 panelCache.state = PanelStateEnum.Showed;
                 option.onShowed && option.onShowed();
+
+                let closBtn = panelCache.node.getComponentInChildren(ButtonClose);
+                if (closBtn) {
+                    closBtn.init(option.panel);
+                }
             },
         });
     }
@@ -347,6 +353,7 @@ export interface CommonPanelOption {
 }
 
 export interface ShowPanelOption extends CommonPanelOption {
+
     onShowed?(
         error?: Error
     ): void;

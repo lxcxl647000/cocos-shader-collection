@@ -43,4 +43,9 @@ export const PanelConfigs = {
         layerZIndex: PanelLayerEnum.PopLayer,
         index: 0,
     },
+    ButtonAmbilight: <PanelConfig>{
+        prefabPath: `${BundleConfigs.ButtonAmbilight}/prefabs/ButtonAmbilight`,
+        layerZIndex: PanelLayerEnum.PopLayer,
+        index: 0,
+    },
 };

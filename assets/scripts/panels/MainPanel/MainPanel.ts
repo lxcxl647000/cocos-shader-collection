@@ -43,4 +43,8 @@ export class MainPanel extends PanelComponent {
     onSpriteAblation() {
         qc.panelRouter.showPanel({ panel: PanelConfigs.SpriteAblation });
     }
+
+    onButtonAmbilight() {
+        qc.panelRouter.showPanel({ panel: PanelConfigs.ButtonAmbilight });
+    }
 }
