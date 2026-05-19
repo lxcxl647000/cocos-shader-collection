@@ -55,4 +55,8 @@ export class MainPanel extends PanelComponent {
     onDissolve() {
         qc.panelRouter.showPanel({ panel: PanelConfigs.Dissolve });
     }
+
+    onDrawCard() {
+        qc.panelRouter.showPanel({ panel: PanelConfigs.DrawCard });
+    }
 }

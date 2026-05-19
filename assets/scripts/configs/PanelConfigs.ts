@@ -59,4 +59,10 @@ export const PanelConfigs = {
         index: 0,
         destroy: true,
     },
+    DrawCard: <PanelConfig>{
+        prefabPath: `${BundleConfigs.DrawCard}/prefabs/DrawCard`,
+        layerZIndex: PanelLayerEnum.PopLayer,
+        index: 0,
+        destroy: true,
+    },
 };

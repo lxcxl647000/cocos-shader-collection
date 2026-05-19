@@ -8,4 +8,5 @@ export const BundleConfigs = {
     ButtonAmbilight: "ButtonAmbilight",
     CircleAvatar: "CircleAvatar",
     Dissolve: "Dissolve",
+    DrawCard: "DrawCard",
 };
