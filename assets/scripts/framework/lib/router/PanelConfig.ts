@@ -4,4 +4,5 @@ export interface PanelConfig {
     layerZIndex: number;
     index: number;
     hideBackButton?: boolean;
+    destroy?: boolean;
 }

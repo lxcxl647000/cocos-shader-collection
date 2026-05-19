@@ -13,7 +13,7 @@ export class SpriteAblation extends PanelComponent {
 
     private _material: Material = null;
     onLoad() {
-        this._material = this.sprite.node.getComponent(Sprite).customMaterial;
+        this._material = this.sprite.node.getComponent(Sprite).material;
     }
 
     show(option: PanelShowOption): void {

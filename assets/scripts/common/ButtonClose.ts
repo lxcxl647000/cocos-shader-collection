@@ -13,7 +13,12 @@ export class ButtonClose extends Component {
 
     onClose() {
         if (this._panel) {
-            qc.panelRouter.hide({ panel: this._panel });
+            if (!this._panel.destroy) {
+                qc.panelRouter.hide({ panel: this._panel });
+            }
+            else {
+                qc.panelRouter.destroy({ panel: this._panel });
+            }
         }
     }
 }

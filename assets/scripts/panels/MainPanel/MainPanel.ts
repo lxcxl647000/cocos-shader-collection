@@ -51,4 +51,8 @@ export class MainPanel extends PanelComponent {
     onCircleAvatar() {
         qc.panelRouter.showPanel({ panel: PanelConfigs.CircleAvatar });
     }
+
+    onDissolve() {
+        qc.panelRouter.showPanel({ panel: PanelConfigs.Dissolve });
+    }
 }

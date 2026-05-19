@@ -7,4 +7,5 @@ export const BundleConfigs = {
     SpriteAblation: "SpriteAblation",
     ButtonAmbilight: "ButtonAmbilight",
     CircleAvatar: "CircleAvatar",
+    Dissolve: "Dissolve",
 };
