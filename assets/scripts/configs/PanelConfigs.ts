@@ -65,4 +65,10 @@ export const PanelConfigs = {
         index: 0,
         destroy: true,
     },
+    Transition: <PanelConfig>{
+        prefabPath: `${BundleConfigs.Transition}/prefabs/Transition`,
+        layerZIndex: PanelLayerEnum.PopLayer,
+        index: 0,
+        destroy: true,
+    },
 };

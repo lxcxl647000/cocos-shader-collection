@@ -59,4 +59,8 @@ export class MainPanel extends PanelComponent {
     onDrawCard() {
         qc.panelRouter.showPanel({ panel: PanelConfigs.DrawCard });
     }
+
+    onTransition() {
+        qc.panelRouter.showPanel({ panel: PanelConfigs.Transition });
+    }
 }
