@@ -10,4 +10,5 @@ export const BundleConfigs = {
     Dissolve: "Dissolve",
     DrawCard: "DrawCard",
     Transition: "Transition",
+    ReelUnfoldingClosing: "ReelUnfoldingClosing",
 };

@@ -71,4 +71,10 @@ export const PanelConfigs = {
         index: 0,
         destroy: true,
     },
+    ReelUnfoldingClosing: <PanelConfig>{
+        prefabPath: `${BundleConfigs.ReelUnfoldingClosing}/prefabs/ReelUnfoldingClosing`,
+        layerZIndex: PanelLayerEnum.PopLayer,
+        index: 0,
+        destroy: true,
+    },
 };

@@ -63,4 +63,8 @@ export class MainPanel extends PanelComponent {
     onTransition() {
         qc.panelRouter.showPanel({ panel: PanelConfigs.Transition });
     }
+
+    onReelUnfoldingClosing() {
+        qc.panelRouter.showPanel({ panel: PanelConfigs.ReelUnfoldingClosing });
+    }
 }
