@@ -271,52 +271,58 @@ export default class PanelRouter {
         });
     }
 
-    destroy(option: CommonPanelOption) {
+    destroy(option: HidePanelOption) {
         let prefabPath = option.panel.prefabPath;
         let panel = this._panelCacheMap.get(prefabPath);
         if (!panel) {
             return;
         }
         if (panel.state === PanelStateEnum.Loading) {
-            this._destroyPanel(panel, prefabPath, option.panel);
+            this._destroyPanel(panel, prefabPath, option);
             return;
         }
         if (panel.state === PanelStateEnum.LoadFailure) {
-            this._destroyPanel(panel, prefabPath, option.panel);
+            this._destroyPanel(panel, prefabPath, option);
             return;
         }
         if (panel.state === PanelStateEnum.LoadSuccess) {
-            this._destroyPanel(panel, prefabPath, option.panel);
+            this._destroyPanel(panel, prefabPath, option);
             return;
         }
         if (panel.state === PanelStateEnum.Showing) {
-            this._destroyPanel(panel, prefabPath, option.panel);
+            this._destroyPanel(panel, prefabPath, option);
             return;
         }
         if (panel.state === PanelStateEnum.Showed) {
-            this._destroyPanel(panel, prefabPath, option.panel);
+            this._destroyPanel(panel, prefabPath, option);
             return;
         }
         if (panel.state === PanelStateEnum.Hiding) {
-            this._destroyPanel(panel, prefabPath, option.panel);
+            this._destroyPanel(panel, prefabPath, option);
             return;
         }
         if (panel.state === PanelStateEnum.Hided) {
-            this._destroyPanel(panel, prefabPath, option.panel);
+            this._destroyPanel(panel, prefabPath, option);
             return;
         }
     }
 
-    private _destroyPanel(panelCache: PanelCache, prefabPath: string, panelConfig: PanelConfig) {
+    private _destroyPanel(panelCache: PanelCache, prefabPath: string, option: HidePanelOption) {
         if (panelCache.node) {
-            panelCache.node.destroy();
-            panelCache.node = null;
+            panelCache.node.getComponent(PanelComponent).hide({
+                data: option.data,
+                onHided: () => {
+                    panelCache.node.destroy();
+                    panelCache.node = null;
+                    if (panelCache.prefab) {
+                        panelCache.prefab.decRef();
+                        panelCache.prefab = null;
+                    }
+                    this._panelCacheMap.delete(prefabPath);
+                    option.onHided && option.onHided();
+                },
+            });
         }
-        if (panelCache.prefab) {
-            panelCache.prefab.decRef();
-            panelCache.prefab = null;
-        }
-        this._panelCacheMap.delete(prefabPath);
     }
 
     getPanelState(panelConfig: PanelConfig): PanelStateEnum {

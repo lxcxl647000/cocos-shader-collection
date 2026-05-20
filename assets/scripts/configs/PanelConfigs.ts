@@ -77,4 +77,10 @@ export const PanelConfigs = {
         index: 0,
         destroy: true,
     },
+    ModelDissolve: <PanelConfig>{
+        prefabPath: `${BundleConfigs.ModelDissolve}/prefabs/ModelDissolve`,
+        layerZIndex: PanelLayerEnum.PopLayer,
+        index: 0,
+        destroy: true,
+    },
 };

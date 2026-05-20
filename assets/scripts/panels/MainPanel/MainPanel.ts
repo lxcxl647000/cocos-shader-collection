@@ -8,6 +8,8 @@ const { ccclass, property } = _decorator;
 export class MainPanel extends PanelComponent {
     @property(Node)
     btnParents: Node = null;
+    @property(Node)
+    btnParents2: Node = null;
 
     private _btnsInited: boolean = false;
 
@@ -15,7 +17,8 @@ export class MainPanel extends PanelComponent {
         option.onShowed();
 
         if (!this._btnsInited) {
-            this._initBtns();
+            this._initBtns(this.btnParents);
+            this._initBtns(this.btnParents2);
 
             this._btnsInited = true;
         }
@@ -24,10 +27,10 @@ export class MainPanel extends PanelComponent {
         option.onHided();
     }
 
-    private _initBtns() {
-        if (this.btnParents) {
-            for (let i = 0; i < this.btnParents.children.length; i++) {
-                const btnNode = this.btnParents.children[i];
+    private _initBtns(parent: Node) {
+        if (parent) {
+            for (let i = 0; i < parent.children.length; i++) {
+                const btnNode = parent.children[i];
                 let btn = btnNode.getComponent(Button);
                 if (btn) {
                     let handler = new EventHandler();
@@ -66,5 +69,15 @@ export class MainPanel extends PanelComponent {
 
     onReelUnfoldingClosing() {
         qc.panelRouter.showPanel({ panel: PanelConfigs.ReelUnfoldingClosing });
+    }
+
+    onModelDissolve() {
+        qc.panelRouter.showPanel({
+            panel: PanelConfigs.ModelDissolve,
+            onShowed: () => {
+                this.node.active = false;
+            },
+            data: this.node
+        });
     }
 }
